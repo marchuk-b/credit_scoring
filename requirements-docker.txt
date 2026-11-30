@@ -6,3 +6,4 @@ flask
 gunicorn
 lightgbm
 xgboost
+kagglehub

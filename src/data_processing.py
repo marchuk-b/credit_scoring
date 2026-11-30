@@ -5,6 +5,7 @@ import pandas as pd
 from sklearn.model_selection import GroupShuffleSplit
 
 from . import config as C
+from .download_data import download_dataset
 
 _PLACEHOLDERS = {"_", "__", "_______", "!@9#%8", "NM_", "nan", "", "none", "null"}
 
@@ -69,9 +70,12 @@ def add_derived(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def load_train():
-    # X, y (0/1/2) та групи (Customer_ID) для розбиття без витоку по клієнтах.
+    # Перевіряємо наявність даних та завантажуємо їх за потреби
+    download_dataset()
+
     raw = pd.read_csv(C.TRAIN_CSV, dtype=str)
     y = raw[C.TARGET].map({c: i for i, c in enumerate(C.CLASSES)})
+
     return clean(raw), y.astype(int), raw[C.GROUP]
 
 
