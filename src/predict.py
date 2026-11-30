@@ -1,4 +1,3 @@
-"""Скоринг одного клієнта + пояснення рішення (reason codes)."""
 from functools import lru_cache
 
 import joblib
@@ -28,12 +27,7 @@ def _score(model, X):
 
 
 def explain(row: pd.DataFrame, bundle, top: int = 5):
-    """Наближені значення Шеплі (вибірка перестановок).
-
-    Рухаємось від «типового клієнта» (медіани навчальної вибірки) до реального, по одній
-    ознаці у випадковому порядку. Приріст скору при кожному кроці — внесок цієї ознаки.
-    Сума внесків = скор клієнта − скор типового клієнта.
-    """
+    # Наближені значення Шеплі (вибірка перестановок)
     model, base = bundle["model"], bundle["baseline"]
     rng = np.random.default_rng(C.RANDOM_STATE)
     client = row.iloc[0]

@@ -1,4 +1,3 @@
-"""Звіт для вебзастосунку: статистика даних, порівняння моделей, важливість ознак."""
 from datetime import datetime
 
 import numpy as np

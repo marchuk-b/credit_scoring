@@ -1,4 +1,3 @@
-"""Зрозумілі користувачу назви ознак і значень (для пояснень та сторінок)."""
 import pandas as pd
 
 # ознака: (назва, одиниця виміру або "")
@@ -53,7 +52,6 @@ def _months(value: float) -> str:
 
 
 def display_value(feature: str, value) -> str:
-    """Значення у зрозумілому вигляді: '10 дн.', '31.5%', 'хороша', '18 р. 4 міс.'"""
     if feature == "Payment_Behaviour":
         spend, _, size, *_ = str(value).split("_")
         return f"{'високі' if spend == 'High' else 'низькі'} витрати, {_SIZE.get(size, size)} платежі"
